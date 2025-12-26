@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#f0f4f8">
+  <title>Web3 Authentication</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="background">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  
+  <main class="container">
+    <div class="glass-card">
+      <div class="logo">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="22" stroke="#4F46E5" stroke-width="2" fill="none"/>
+          <path d="M24 12L32 20L24 28L16 20L24 12Z" fill="#4F46E5"/>
+          <path d="M24 20L32 28L24 36L16 28L24 20Z" fill="#818CF8"/>
+        </svg>
+      </div>
+      
+      <div id="step-phone" class="step active">
+        <h1>Welcome</h1>
+        <p class="subtitle">Enter your phone number to get started</p>
+        <div class="input-group">
+          <div class="phone-input-wrapper">
+            <select id="country-code" class="country-select">
+              <option value="+81">+81</option>
+              <option value="+1">+1</option>
+              <option value="+44">+44</option>
+              <option value="+86">+86</option>
+              <option value="+91">+91</option>
+            </select>
+            <input type="tel" id="phone-input" class="input phone-input" placeholder="90 1234 5678" autocomplete="tel">
+          </div>
+        </div>
+        <button id="btn-send-sms" class="btn btn-primary">
+          <span class="btn-text">Continue with SMS</span>
+          <span class="btn-loader"></span>
+        </button>
+        <div class="divider">
+          <span>or</span>
+        </div>
+        <button id="btn-email-login" class="btn btn-secondary">
+          <span class="btn-text">Continue with Email</span>
+        </button>
+      </div>
+      
+      <div id="step-email" class="step">
+        <h1>Email Login</h1>
+        <p class="subtitle">Enter your email address</p>
+        <div class="input-group">
+          <input type="email" id="email-input" class="input" placeholder="your@email.com" autocomplete="email">
+        </div>
+        <button id="btn-send-email" class="btn btn-primary">
+          <span class="btn-text">Continue</span>
+          <span class="btn-loader"></span>
+        </button>
+        <button id="btn-back-phone" class="btn btn-secondary">Back to Phone</button>
+      </div>
+      
+      <div id="step-complete" class="step">
+        <div class="success-icon">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="30" stroke="#10B981" stroke-width="2" fill="none"/>
+            <path d="M20 32L28 40L44 24" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h1>Welcome!</h1>
+        <p class="subtitle">You're all set up</p>
+        
+        <div class="dashboard-buttons">
+          <button id="btn-get-user-info" class="btn btn-action">
+            <span class="btn-text">Get User Info</span>
+            <span class="btn-loader"></span>
+          </button>
+          <button id="btn-get-accounts" class="btn btn-action">
+            <span class="btn-text">Get Accounts</span>
+            <span class="btn-loader"></span>
+          </button>
+          <button id="btn-get-balance" class="btn btn-action">
+            <span class="btn-text">Get Balance</span>
+            <span class="btn-loader"></span>
+          </button>
+          <button id="btn-sign-message" class="btn btn-action">
+            <span class="btn-text">Sign Message</span>
+            <span class="btn-loader"></span>
+          </button>
+          <button id="btn-send-transaction" class="btn btn-action">
+            <span class="btn-text">Send Transaction</span>
+            <span class="btn-loader"></span>
+          </button>
+          <button id="btn-company-application" class="btn btn-action btn-highlight">
+            <span class="btn-text">Company Application</span>
+            <span class="btn-loader"></span>
+          </button>
+          <button id="btn-logout" class="btn btn-logout">
+            <span class="btn-text">Log Out</span>
+          </button>
+        </div>
+        
+        <div id="result-panel" class="result-panel">
+          <div class="result-header">
+            <span id="result-title">Result</span>
+            <button id="btn-close-result" class="btn-close">&times;</button>
+          </div>
+          <pre id="result-content"></pre>
+        </div>
+      </div>
+      
+      <div id="step-company-form" class="step">
+        <div class="form-header">
+          <button id="btn-back-dashboard" class="btn-back">&larr;</button>
+          <h1>Company Application</h1>
+        </div>
+        <p class="subtitle">Submit company registration to Rain API</p>
+        
+        <div class="form-container">
+          <div class="form-section">
+            <h3>Initial User</h3>
+            <div class="form-row">
+              <input type="text" id="user-firstName" class="input" placeholder="First Name" value="Taro">
+              <input type="text" id="user-lastName" class="input" placeholder="Last Name" value="Yamada">
+            </div>
+            <input type="date" id="user-birthDate" class="input" value="2000-01-01">
+            <input type="text" id="user-nationalId" class="input" placeholder="National ID" value="123456789">
+            <select id="user-countryOfIssue" class="input">
+              <option value="US">US</option>
+              <option value="JP">JP</option>
+              <option value="GB">GB</option>
+            </select>
+            <input type="email" id="user-email" class="input" placeholder="Email" value="taro@example.com">
+            <input type="text" id="user-address-line1" class="input" placeholder="Address Line 1" value="123 Main St">
+            <div class="form-row">
+              <input type="text" id="user-address-city" class="input" placeholder="City" value="New York">
+              <input type="text" id="user-address-region" class="input" placeholder="Region" value="NY">
+            </div>
+            <div class="form-row">
+              <input type="text" id="user-address-postalCode" class="input" placeholder="Postal Code" value="10001">
+              <select id="user-address-countryCode" class="input">
+                <option value="US">US</option>
+                <option value="JP">JP</option>
+                <option value="GB">GB</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-section">
+            <h3>Company</h3>
+            <input type="text" id="company-name" class="input" placeholder="Company Name" value="Example Company Inc.">
+            <input type="text" id="company-address-line1" class="input" placeholder="Address Line 1" value="123 Main St">
+            <div class="form-row">
+              <input type="text" id="company-address-city" class="input" placeholder="City" value="New York">
+              <input type="text" id="company-address-region" class="input" placeholder="Region" value="NY">
+            </div>
+            <div class="form-row">
+              <input type="text" id="company-address-postalCode" class="input" placeholder="Postal Code" value="10001">
+              <select id="company-address-countryCode" class="input">
+                <option value="US">US</option>
+                <option value="JP">JP</option>
+                <option value="GB">GB</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-section">
+            <h3>Entity</h3>
+            <input type="text" id="entity-name" class="input" placeholder="Entity Name" value="Example Company Inc.">
+            <input type="text" id="entity-description" class="input" placeholder="Description" value="Software development and IT services">
+            <input type="text" id="entity-industry" class="input" placeholder="Search NAICS code..." list="naics-codes" value="">
+            <datalist id="naics-codes"></datalist>
+            <input type="text" id="entity-registrationNumber" class="input" placeholder="Registration Number" value="ABC-123456">
+            <input type="text" id="entity-taxId" class="input" placeholder="Tax ID" value="98-7654321">
+            <input type="url" id="entity-website" class="input" placeholder="Website" value="https://example.com">
+          </div>
+          
+          <button id="btn-submit-application" class="btn btn-primary">
+            <span class="btn-text">Submit Application</span>
+            <span class="btn-loader"></span>
+          </button>
+        </div>
+        
+        <div id="application-result" class="result-panel">
+          <div class="result-header">
+            <span id="application-result-title">Result</span>
+            <button id="btn-close-application-result" class="btn-close">&times;</button>
+          </div>
+          <pre id="application-result-content"></pre>
+        </div>
+      </div>
+      
+      <div id="error-message" class="error-message"></div>
+    </div>
+  </main>
+  
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
